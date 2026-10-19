@@ -4,3 +4,4 @@ coverage/
 *.sarif
 .DS_Store
 Thumbs.db
+reports/
