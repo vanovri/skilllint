@@ -1,0 +1,45 @@
+{
+  "name": "skilllint",
+  "version": "0.1.0",
+  "description": "Zero-dependency linter and CI gate for Agent Skills (SKILL.md): frontmatter, naming, description quality, size budget, references and duplicate names.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ardhya Novri Ramadhan",
+  "homepage": "https://github.com/vanovri/skilllint",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vanovri/skilllint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vanovri/skilllint/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude",
+    "lint",
+    "linter",
+    "sarif",
+    "ci",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "skilllint": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "action.yml"
+  ],
+  "scripts": {
+    "test": "node --test tests/skilllint.test.mjs",
+    "lint:corpus": "node src/cli.mjs ../ --format json --max-bytes 120000"
+  }
+}

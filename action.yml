@@ -1,0 +1,40 @@
+name: skilllint
+description: Lint Agent Skills (SKILL.md) in CI with SARIF output.
+author: Ardhya Novri Ramadhan
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  paths:
+    description: Space-separated skill directories or SKILL.md paths.
+    required: false
+    default: "."
+  strict:
+    description: Treat warnings as errors.
+    required: false
+    default: "false"
+  sarif-file:
+    description: Optional path for a SARIF 2.1.0 report.
+    required: false
+    default: ""
+  max-bytes:
+    description: Body byte budget per skill.
+    required: false
+    default: "100000"
+
+runs:
+  using: composite
+  steps:
+    - name: Run skilllint
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_SARIF: ${{ inputs.sarif-file }}
+        INPUT_MAX_BYTES: ${{ inputs.max-bytes }}
+      run: |
+        args=( $INPUT_PATHS --max-bytes "$INPUT_MAX_BYTES" )
+        if [ "$INPUT_STRICT" = "true" ]; then args+=( --strict ); fi
+        if [ -n "$INPUT_SARIF" ]; then args+=( --sarif "$INPUT_SARIF" ); fi
+        node "$GITHUB_ACTION_PATH/src/cli.mjs" "${args[@]}"

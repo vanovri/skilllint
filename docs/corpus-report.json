@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-10-19T11:03:35.871Z",
+  "skilllint": "0.1.0",
+  "corpus": "local Agent Skills collection",
+  "scanned": 173,
+  "errors": 0,
+  "warnings": 35,
+  "averageScore": 99,
+  "failed": 0,
+  "byRule": {
+    "BODY003": 6,
+    "REF001": 29
+  },
+  "note": "Aggregate only. File paths and skill text are intentionally not included."
+}
