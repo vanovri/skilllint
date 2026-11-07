@@ -34,7 +34,9 @@ runs:
         INPUT_SARIF: ${{ inputs.sarif-file }}
         INPUT_MAX_BYTES: ${{ inputs.max-bytes }}
       run: |
-        args=( $INPUT_PATHS --max-bytes "$INPUT_MAX_BYTES" )
+        set -f
+        IFS=$' \t\n' read -r -d '' -a path_args < <(printf '%s\0' "$INPUT_PATHS") || true
+        args=( "${path_args[@]}" --max-bytes "$INPUT_MAX_BYTES" )
         if [ "$INPUT_STRICT" = "true" ]; then args+=( --strict ); fi
         if [ -n "$INPUT_SARIF" ]; then args+=( --sarif "$INPUT_SARIF" ); fi
         node "$GITHUB_ACTION_PATH/src/cli.mjs" "${args[@]}"

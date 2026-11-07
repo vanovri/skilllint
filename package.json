@@ -39,7 +39,7 @@
     "action.yml"
   ],
   "scripts": {
-    "test": "node --test tests/skilllint.test.mjs",
+    "test": "node --test",
     "lint:corpus": "node src/cli.mjs ../ --format json --max-bytes 120000"
   }
 }
