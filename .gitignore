@@ -5,3 +5,6 @@ coverage/
 .DS_Store
 Thumbs.db
 reports/
+
+graphify-out/
+
