@@ -1,6 +1,6 @@
 # SkillLint — Technical Debt & Performance Ledger
 
-All items below are verified against the current repository source files on disk with exact 1-based line numbers. Production code has not been speculatively modified.
+Source crosscheck: 2026-11-08 WIB. The locations and removed lines match current source. Diffs are independent proposals, not applied changes or measured speedups.
 
 ---
 
