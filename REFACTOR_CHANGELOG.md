@@ -62,8 +62,8 @@
 node --test --experimental-test-coverage
 
 # 2. TypeScript JSDoc Type Checker -> Exit Code: 0
-C:\Users\ardhy\.gemini\antigravity\brain\7b19fb5e-cc47-425f-9713-ee64d56c8136\scratch\qa-tools\qa-node\node_modules\.bin\tsc.cmd --noEmit
+npx tsc --noEmit
 
 # 3. ESLint -> Exit Code: 0
-C:\Users\ardhy\.gemini\antigravity\brain\7b19fb5e-cc47-425f-9713-ee64d56c8136\scratch\qa-tools\qa-node\node_modules\.bin\eslint.cmd src tests
+npx eslint src tests
 ```

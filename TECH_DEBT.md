@@ -15,6 +15,7 @@ In `discoverSkills` (`src/lint.mjs:209-229`), each entry in `paths` invokes `wal
 
 ### Proposed Patch (`diff`)
 ```diff
+diff --git a/src/lint.mjs b/src/lint.mjs
 --- a/src/lint.mjs
 +++ b/src/lint.mjs
 @@ -207,6 +207,7 @@
@@ -52,6 +53,7 @@ Run `node --test` and confirm overlapping input directory discovery performs a s
 
 ### Proposed Patch (`diff`)
 ```diff
+diff --git a/src/frontmatter.mjs b/src/frontmatter.mjs
 --- a/src/frontmatter.mjs
 +++ b/src/frontmatter.mjs
 @@ -211,13 +211,14 @@

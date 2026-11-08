@@ -111,10 +111,10 @@ sequenceDiagram
 
 ## 5. Running & Verifying Tests Locally
 
-Run the full Node.js built-in test runner suite (covering both baseline tests and audit boundary tests) from `C:\Users\ardhy\Projects\skilllint`:
+Run the full Node.js built-in test runner suite (covering both baseline tests and audit boundary tests) from `.`:
 
 ```powershell
-Push-Location C:\Users\ardhy\Projects\skilllint
+Push-Location .
 node --test
 Pop-Location
 ```
@@ -122,7 +122,7 @@ Pop-Location
 Run the `package.json` npm test script or lint the bundled minimal example:
 
 ```powershell
-Push-Location C:\Users\ardhy\Projects\skilllint
+Push-Location .
 npm.cmd test
 node src/cli.mjs examples --strict
 Pop-Location
