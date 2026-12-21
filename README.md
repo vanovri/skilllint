@@ -156,6 +156,6 @@ The aggregate is in [docs/corpus-report.json](docs/corpus-report.json); no skill
 
 ## Contributing
 
-Run `npm test` (26 tests, no install step). Add a fixture for every rule change. Bug reports with a minimal failing `SKILL.md` are the most useful kind. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Run `npm test` (59 tests, no install step). Add a fixture for every rule change. Bug reports with a minimal failing `SKILL.md` are the most useful kind. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 MIT — see [LICENSE](LICENSE).

@@ -185,6 +185,25 @@ describe("CLI argument parsing, exit codes, SARIF I/O errors, and action.yml saf
     assert.equal(run([root, "--sarif", existingDir], { stdout: createSink(), stderr: sarifErr, cwd: root }), 2);
     assert.match(sarifErr.get(), /cannot write SARIF/);
 
+    // --quiet suppresses successful output, but strict warnings are failures and must still report.
+    const warnDir = join(root, "warn-skill");
+    mkdirSync(warnDir);
+    writeFileSync(
+      join(warnDir, "SKILL.md"),
+      "---\nname: warn-skill\ndescription: Warning-only skill for quiet strict-mode testing.\nextra_key: 1\n---\n# Warn\n",
+      "utf8",
+    );
+    const strictWarnOut = createSink();
+    assert.equal(
+      run([root, "--strict", "--quiet"], { stdout: strictWarnOut, stderr: createSink(), cwd: root }),
+      1,
+    );
+    assert.match(strictWarnOut.get(), /passed with warnings|failed:/);
+
+    const quietOkOut = createSink();
+    assert.equal(run([warnDir, "--quiet"], { stdout: quietOkOut, stderr: createSink(), cwd: root }), 0);
+    assert.equal(quietOkOut.get(), "");
+
     // TTY color detection respects NO_COLOR environment override
     const ttyOut = createSink(true);
     assert.equal(run([root], { stdout: ttyOut, stderr: createSink(), cwd: root, env: {} }), 0);

@@ -248,7 +248,8 @@ export function run(argv = process.argv.slice(2), context = {}) {
 
   const color = options.color ?? Boolean(stdout.isTTY && !env.NO_COLOR);
   const output = format(report, options.format, { color });
-  if (!(options.quiet && report.errors === 0)) {
+  const successful = report.errors === 0 && !(options.strict && report.warnings > 0);
+  if (!(options.quiet && successful)) {
     stdout.write(`${output}\n`);
   }
   if (report.scanned === 0) return 0;
